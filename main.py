@@ -204,6 +204,8 @@ def _build_fastapi_app():
     )
 
     # Mount static exports directory to serve PDF/PPTX reports
+    # StaticFiles requires the directory to exist (it is git-ignored)
+    os.makedirs(config.EXPORTS_DIR, exist_ok=True)
     app.mount("/exports", StaticFiles(directory=config.EXPORTS_DIR), name="exports")
 
     class ChatRequest(BaseModel):

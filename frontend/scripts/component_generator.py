@@ -36,7 +36,7 @@ interface {name}Props {{
 
 export const {name}: React.FC<{name}Props> = ({{ className = '' }}) => {{
   return (
-    <div className={`{name.lower()}-container ${{className}}`}>
+    <div className={{`{name.lower()}-container ${{className}}`}}>
       <h3>{name} Component</h3>
     </div>
   );
